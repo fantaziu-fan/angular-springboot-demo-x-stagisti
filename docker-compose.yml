@@ -1,0 +1,35 @@
+services:
+
+  backend:
+    build:
+      context: src/backend
+      dockerfile: Dockerfile
+    ports:
+      - "5400:5400"
+    volumes:
+      # Persist trivia.db between container restarts
+      - trivia-data:/app/data
+    environment:
+      SERVER_PORT: "5400"
+    networks:
+      - trivia-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: src/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - trivia-net
+    restart: unless-stopped
+
+volumes:
+  trivia-data:
+
+networks:
+  trivia-net:
+    driver: bridge
