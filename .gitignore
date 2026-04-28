@@ -1,0 +1,14 @@
+node_modules/
+target/
+*.db
+*.class
+.worktrees/
+logs/
+.idea/
+*.iml
+dist/
+.angular/
+*.log
+/src/frontend/.angular/
+/src/frontend/node_modules
+/src/backend/target
